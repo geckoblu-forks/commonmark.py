@@ -1,0 +1,3 @@
+[MESSAGES CONTROL]
+
+disable=dangerous-default-value,invalid-name,attribute-defined-outside-init,missing-module-docstring,missing-class-docstring,missing-function-docstring,unused-argument,too-many-instance-attributes,too-few-public-methods,duplicate-code,too-many-public-methods,no-else-return,too-many-statements,too-many-branches,too-many-locals,no-else-break

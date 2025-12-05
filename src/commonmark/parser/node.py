@@ -1,19 +1,17 @@
-from __future__ import unicode_literals
-
 import re
 
-
 reContainer = re.compile(
-    r'(document|block_quote|list|item|paragraph|'
-    r'heading|emph|strong|link|image|'
-    r'custom_inline|custom_block)')
+    r"(document|block_quote|list|item|paragraph|"
+    r"heading|emph|strong|link|image|"
+    r"custom_inline|custom_block)"
+)
 
 
 def is_container(node):
-    return (re.search(reContainer, node.t) is not None)
+    return re.search(reContainer, node.t) is not None
 
 
-class NodeWalker(object):
+class NodeWalker:
 
     def __init__(self, root):
         self.current = root
@@ -53,22 +51,22 @@ class NodeWalker(object):
         return self
 
     def nxt(self):
-        """ for backwards compatibility """
+        """for backwards compatibility"""
         try:
             cur, entering = next(self)
             return {
-                'entering': entering,
-                'node': cur,
+                "entering": entering,
+                "node": cur,
             }
         except StopIteration:
             return None
 
     def resume_at(self, node, entering):
         self.current = node
-        self.entering = (entering is True)
+        self.entering = entering is True
 
 
-class Node(object):
+class Node:
     def __init__(self, node_type, sourcepos):
         self.t = node_type
         self.parent = None
@@ -80,7 +78,7 @@ class Node(object):
         self.last_line_blank = False
         self.last_line_checked = False
         self.is_open = True
-        self.string_content = ''
+        self.string_content = ""
         self.literal = None
         self.list_data = {}
         self.info = None
@@ -95,10 +93,11 @@ class Node(object):
         self.on_exit = None
 
     def __repr__(self):
-        return "Node {} [{}]".format(self.t, self.literal)
+        return f"Node {self.t} [{self.literal}]"
 
     def pretty(self):
         from pprint import pprint
+
         pprint(self.__dict__)
 
     def normalize(self):
@@ -107,7 +106,7 @@ class Node(object):
             if prev is None:
                 prev = curr
                 continue
-            if prev.t == 'text' and curr.t == 'text':
+            if prev.t == "text" and curr.t == "text":
                 prev.literal += curr.literal
                 curr.unlink()
             else:

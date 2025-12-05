@@ -1,7 +1,4 @@
-from __future__ import unicode_literals
-
-
-from commonmark.render.renderer import Renderer
+from .renderer import Renderer
 
 
 class ReStructuredTextRenderer(Renderer):
@@ -21,22 +18,23 @@ class ReStructuredTextRenderer(Renderer):
         rst = renderer.render(ast)
         print(rst)  # Hello ``inline code`` example
     """
-    def __init__(self, indent_char=' '):
+
+    def __init__(self, indent_char=" "):
         self.indent_char = indent_char
         self.indent_length = 0
 
     def lit(self, s):
-        if s == '\n':
-            indent = ''  # Avoid whitespace if we're just adding a newline
-        elif self.last_out != '\n':
-            indent = ''  # Don't indent if we're in the middle of a line
+        if s == "\n":
+            indent = ""  # Avoid whitespace if we're just adding a newline
+        elif self.last_out != "\n":
+            indent = ""  # Don't indent if we're in the middle of a line
         else:
             indent = self.indent_char * self.indent_length
 
-        return super(ReStructuredTextRenderer, self).lit(indent + s)
+        return super().lit(indent + s)
 
     def cr(self):
-        self.lit('\n')
+        self.lit("\n")
 
     def indent_lines(self, literal, indent_length=4):
         indent = self.indent_char * indent_length
@@ -45,7 +43,7 @@ class ReStructuredTextRenderer(Renderer):
         for line in literal.splitlines():
             new_lines.append(indent + line)
 
-        return '\n'.join(new_lines)
+        return "\n".join(new_lines)
 
     # Nodes
 
@@ -63,41 +61,41 @@ class ReStructuredTextRenderer(Renderer):
         self.out(node.literal)
 
     def emph(self, node, entering):
-        self.out('*')
+        self.out("*")
 
     def strong(self, node, entering):
-        self.out('**')
+        self.out("**")
 
     def paragraph(self, node, entering):
-        if node.parent.t == 'item':
+        if node.parent.t == "item":
             pass
         else:
             self.cr()
 
     def link(self, node, entering):
         if entering:
-            self.out('`')
+            self.out("`")
         else:
-            self.out(' <%s>`_' % node.destination)
+            self.out(f" <{node.destination}>`_")
 
     def image(self, node, entering):
-        directive = '.. image:: ' + node.destination
+        directive = ".. image:: " + node.destination
 
         if entering:
             self.out(directive)
             self.cr()
             self.indent_length += 4
-            self.out(':alt: ')
+            self.out(":alt: ")
         else:
             self.indent_length -= 4
 
     def code(self, node, entering):
-        self.out('``')
+        self.out("``")
         self.out(node.literal)
-        self.out('``')
+        self.out("``")
 
     def code_block(self, node, entering):
-        directive = '.. code::'
+        directive = ".. code::"
         language_name = None
 
         info_words = node.info.split() if node.info else []
@@ -105,7 +103,7 @@ class ReStructuredTextRenderer(Renderer):
             language_name = info_words[0]
 
         if language_name:
-            directive += ' ' + language_name
+            directive += " " + language_name
 
         self.cr()
         self.out(directive)
@@ -119,7 +117,7 @@ class ReStructuredTextRenderer(Renderer):
             self.cr()
 
     def item(self, node, entering):
-        tagname = '* ' if node.list_data['type'] == 'bullet' else '#. '
+        tagname = "* " if node.list_data["type"] == "bullet" else "#. "
 
         if entering:
             self.out(tagname)
@@ -135,17 +133,10 @@ class ReStructuredTextRenderer(Renderer):
             self.indent_length -= 4
 
     def heading(self, node, entering):
-        heading_chars = [
-            '#',
-            '*',
-            '=',
-            '-',
-            '^',
-            '"'
-        ]
+        heading_chars = ["#", "*", "=", "-", "^", '"']
 
         try:
-            heading_char = heading_chars[node.level-1]
+            heading_char = heading_chars[node.level - 1]
         except IndexError:
             # Default to the last level if we're in too deep
             heading_char = heading_chars[-1]

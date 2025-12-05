@@ -5,15 +5,17 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "odt-clearocr",
+            "name": "commonmark-cmark",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/odttools/odtclearocr.py",
+            "program": "${workspaceFolder}/src/commonmark/cmark.py",
             "console": "internalConsole",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
             "args": [
-                "/home/alessio/tmp/scan2/Conoscere la Bibbia - 07.00.odt"
+                "./README.md",
             ]
         },
-
     ]
 }

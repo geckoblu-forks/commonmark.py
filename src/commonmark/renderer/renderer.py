@@ -1,7 +1,4 @@
-from __future__ import unicode_literals
-
-
-class Renderer(object):
+class Renderer:
     def render(self, ast):
         """Walks the AST and calls member methods for each Node type.
 
@@ -9,14 +6,14 @@ class Renderer(object):
         """
         walker = ast.walker()
 
-        self.buf = ''
-        self.last_out = '\n'
+        self.buf = ""
+        self.last_out = "\n"
 
         event = walker.nxt()
         while event is not None:
-            type_ = event['node'].t
+            type_ = event["node"].t
             if hasattr(self, type_):
-                getattr(self, type_)(event['node'], event['entering'])
+                getattr(self, type_)(event["node"], event["entering"])
             event = walker.nxt()
 
         return self.buf
@@ -30,8 +27,8 @@ class Renderer(object):
         self.last_out = s
 
     def cr(self):
-        if self.last_out != '\n':
-            self.lit('\n')
+        if self.last_out != "\n":
+            self.lit("\n")
 
     def out(self, s):
         """Concatenate a string to the buffer possibly escaping the content.
