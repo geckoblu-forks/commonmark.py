@@ -5,10 +5,23 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "commonmark-cmark",
+            "name": "mark2",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/commonmark/cmark.py",
+            "program": "${workspaceFolder}/src/commonmark/mark2.py",
+            "console": "internalConsole",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "args": [
+                "./README.md",
+            ]
+        },
+        {
+            "name": "mark3",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/commonmark/mark3.py",
             "console": "internalConsole",
             "env": {
                 "PYTHONPATH": "${workspaceFolder}/src"

@@ -96,7 +96,7 @@ class Node:
         return f"Node {self.t} [{self.literal}]"
 
     def pretty(self):
-        from pprint import pprint
+        from pprint import pprint  # pylint: disable=import-outside-toplevel
 
         pprint(self.__dict__)
 
